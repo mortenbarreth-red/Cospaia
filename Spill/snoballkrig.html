@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snøballkrig</title>
+<meta name="claude:search" content="Et retro snøballkrig-spill i nettleseren med pikselgrafikk i DOS-stil. Unger dukker opp bak snøfonner og kaster snøballer; spilleren sikter, kaster tilbake, skyter ned innkommende snøballer og lager nye snøballer ved snøhaugen. Inspirert av minispillet i gamle vintersportspill som Ski or Die.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1633;--ink:#e9efff;--mut:#a9b8de;--ac:#ff5a3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1040px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin:6px 0 14px}
+h1{font-family:"Press Start 2P",monospace;font-size:clamp(20px,5vw,34px);line-height:1.2;margin:0;color:#fff;text-shadow:3px 3px 0 #2e55b6}
+header p{margin:0;color:var(--mut);font-size:14px}
+.frame{background:#cfc7b2;border-radius:16px;padding:clamp(8px,2.2vw,24px);box-shadow:inset 0 -7px 0 #a69d86,0 14px 40px #0009}
+canvas{display:block;width:100%;aspect-ratio:16/10;image-rendering:pixelated;image-rendering:crisp-edges;background:#000;border-radius:6px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:none}
+.frame:fullscreen{display:grid;place-items:center;background:#000;padding:0;border-radius:0}
+.frame:fullscreen canvas{width:min(100vw,160vh);border-radius:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #3e6cca;background:#16224a;color:var(--ink);cursor:pointer}
+button:hover{background:#1f2f63}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 22px;margin-top:18px;color:var(--mut);font-size:15px}
+.help b{color:var(--ink);display:block}
+</style>
+<main>
+<header>
+<h1>Snøballkrig</h1>
+<p>Egen pikselgrafikk i DOS-stil, inspirert av Ski or Die</p>
+</header>
+<div class="frame" id="frame"><canvas id="c" width="320" height="200" aria-label="Snøballkrig-spill"></canvas></div>
+<div class="bar">
+<button id="mute" type="button">Lyd: på</button>
+<button id="full" type="button">Fullskjerm</button>
+<button id="pause" type="button">Pause</button>
+</div>
+<div class="help">
+<div><b>Kast</b>Sikt og klikk eller trykk der du vil treffe. Ungene bakerst gir flest poeng.</div>
+<div><b>Lag snøballer</b>Hold på snøhaugen nede til venstre, eller hold inne R eller mellomrom. Du står stille mens du lager dem.</div>
+<div><b>Forsvar deg</b>Treff snøballene som kommer mot deg før de treffer. Fem treff, og du er nedsnødd.</div>
+</div>
+</main>
+<script>
+{
+const W=320,H=200;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+ctx.imageSmoothingEnabled=false;
+const R=Math.random,rnd=(a,b)=>a+R()*(b-a),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingEnabled=false;return [c,g]};
+
+/* ---------- pikselfigurer ---------- */
+const STAND=[
+"....kwwk....",
+"...khhhhk...",
+"..khhhhhhk..",
+"..kwwwwwwk..",
+"..kssssssk..",
+"..ksessesk..",
+"..krssssrk..",
+"..kffffffk..",
+".kcccfcccck.",
+"kmkcccfcckmk",
+".kkcccccckk.",
+"..kcccccck..",
+"..kcccccck..",
+"..kddkkddk..",
+"..kddkkddk..",
+".koookkoook."];
+const THROW=[
+"....kwwk..ww",
+"...khhhhk.ww",
+"..khhhhhhkm.",
+"..kwwwwwwkc.",
+"..ksssssskc.",
+"..ksesseskc.",
+"..krssssrkc.",
+"..kffffffkc.",
+".kcccfcccck.",
+"kmkcccfccck.",
+...STAND.slice(10)];
+const HIT=STAND.map((r,i)=>i===5?"..kskssksk..":i===6?"..krsoosrk..":r);
+const VAR=[{h:'#e02a2a',c:'#2350d4',f:'#f4d222'},{h:'#22a04a',c:'#c8244a',f:'#ffffff'},{h:'#8a34cc',c:'#1fa3a3',f:'#ff8a1e'},{h:'#2350d4',c:'#f0b81c',f:'#e02a2a'},{h:'#ff8a1e',c:'#2f8a3a',f:'#8a34cc'}];
+function sprite(rows,v){
+  const map={k:'#000',w:'#fff',s:'#ffb98c',e:'#000',r:'#e8544c',o:'#4a2e1c',d:'#283c78',h:v.h,m:v.h,c:v.c,f:v.f};
+  const [c,g]=mk(12,16);
+  rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(map[ch]){g.fillStyle=map[ch];g.fillRect(x,y,1,1)}}));
+  return c;
+}
+const SPR=VAR.map(v=>[sprite(STAND,v),sprite(THROW,v),sprite(HIT,v)]);
+const HEART=[".rr.rr.","rrrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."];
+
+function disc(g,x,y,r,c){x=Math.round(x);y=Math.round(y);r=Math.max(0,Math.round(r));g.fillStyle=c;for(let dy=-r;dy<=r;dy++){const w=Math.floor(Math.sqrt(r*r-dy*dy+r*.8));g.fillRect(x-w,y+dy,2*w+1,1)}}
+function ball(x,y,r){disc(ctx,x,y,r+1,'#26365f');disc(ctx,x,y,r,'#d6e2f6');if(r>=2)disc(ctx,x-r/3,y-r/3,r*.55,'#fff')}
+
+/* ---------- bakgrunn ---------- */
+function pine(g,cx,yb,h){
+  const tw=Math.max(1,h/10|0);
+  g.fillStyle='#4a2e1c';g.fillRect(cx-tw,yb,tw*2,Math.max(2,h/6|0));
+  for(let k=0;k<3;k++){
+    const top=yb-h+Math.round(k*h*.28),th=Math.round(h*.45),mw=h*(.18+k*.07);
+    for(let y=0;y<th;y++){const w=Math.round(mw*(y+1)/th),yy=top+y;
+      g.fillStyle='#1b5a3c';g.fillRect(cx-w,yy,w*2+1,1);
+      g.fillStyle='#0f3b28';g.fillRect(cx+1,yy,w,1);
+      if(y<2||y%4===0){g.fillStyle='#eef5ff';g.fillRect(cx-w,yy,Math.max(1,Math.round(w*.7)),1)}}
+  }
+}
+function bands(g,y0,y1,cols,bh){
+  for(let y=y0;y<y1;y++){const i=Math.min(cols.length-1,Math.floor((y-y0)/bh)),n=cols[Math.min(cols.length-1,i+1)],p=(y-y0)%bh;
+    g.fillStyle=cols[i];g.fillRect(0,y,W,1);
+    if(p>=bh-2&&n!==cols[i]){g.fillStyle=n;for(let x=0;x<W;x++){if(p===bh-2?(x+y)%2===0:(x+y)%4!==0)g.fillRect(x,y,1,1)}}}
+}
+const [BG,bg]=mk(W,H);
+(()=>{
+  bands(bg,0,80,['#1a2f86','#22409e','#2e55b6','#3e6cca','#5486da','#6ea0e6','#8cb8f0','#aacdf6','#bcd8f8'],9);
+  [[48,22,6],[58,19,7],[68,23,5],[226,13,5],[235,11,6],[244,14,4],[150,30,3],[157,29,4]].forEach(([x,y,r])=>{disc(bg,x,y+1,r,'#c4d6f2');disc(bg,x,y,r,'#fff')});
+  const hf=x=>48+9*Math.sin(x*.028+.5)+6*Math.sin(x*.067+2)+3*Math.sin(x*.15);
+  for(let x=0;x<W;x++){const h=hf(x),sh=hf(x+1)>h;
+    for(let y=Math.floor(h);y<80;y++){bg.fillStyle=(y-h<3&&h<50)?'#eef4ff':(y-h<3?'#a9bbe2':sh?'#6b82ba':'#7f95ca');bg.fillRect(x,y,1,1)}}
+  for(let x=0;x<W;x++){const h=66+4*Math.sin(x*.05+1)+3*Math.sin(x*.11+4)-[3,1,0,1][x%4];
+    bg.fillStyle='#1d4652';bg.fillRect(x,Math.floor(h),1,80-Math.floor(h));
+    if(x%4===0){bg.fillStyle='#e6eefc';bg.fillRect(x,Math.floor(h),1,1)}}
+  bands(bg,79,H,['#c6d6f2','#d3e0f6','#dfe9fa','#eaf1fc','#f3f7fe'],24);
+  bg.fillStyle='#bccbea';for(let i=0;i<260;i++)bg.fillRect(R()*W|0,80+R()*120|0,R()<.3?2:1,1);
+  pine(bg,12,92,18);pine(bg,160,92,16);pine(bg,128,118,30);pine(bg,205,118,32);pine(bg,300,120,26);
+})();
+function mkBank(half,bh){
+  const [c,g]=mk(2*half+1,bh+2);
+  for(let dx=-half;dx<=half;dx++){const x=dx+half,hh=bh*Math.sqrt(Math.max(0,1-(dx/half)**2)),top=1+Math.round(bh-hh);
+    if(top>bh+1)continue;
+    g.fillStyle='#7f96c6';g.fillRect(x,top-1,1,1);
+    for(let y=top;y<=bh+1;y++){g.fillStyle=y===top?'#fff':y>bh-1?'#b4c5e6':(dx>half*.3&&y>top+1)?'#c3d2ee':'#e8effc';g.fillRect(x,y,1,1)}}
+  return c;
+}
+const SP=[];
+[[1,84,9,17,[40,100,225,285]],[2,110,16,30,[60,160,265]],[3,148,24,44,[48,272]]].forEach(([s,ty,bh,half,xs],row)=>xs.forEach(x=>SP.push({row,s,ty,bh,half,x,kid:null,bank:mkBank(half,bh)})));
+const [FG,fg]=mk(W,H);
+(()=>{
+  fg.fillStyle='#7f96c6';fg.fillRect(0,179,W,1);
+  fg.fillStyle='#e8effc';fg.fillRect(0,180,W,20);
+  fg.fillStyle='#fff';fg.fillRect(0,180,W,1);
+  fg.fillStyle='#b2c3e4';fg.fillRect(0,189,W,1);
+  for(let x=0;x<W;x+=26){fg.fillRect(x,181,1,8);fg.fillRect(x+13,190,1,10)}
+})();
+
+/* ---------- tekst ---------- */
+let FONT='8px "Press Start 2P", monospace';
+const tc=new Map();
+function txt(s,x,y,col='#fff',al='c',k=1,sh=true){
+  if(sh)txt(s,x+k,y+k,'#000',al,k,false);
+  const key=s+'|'+col;let c=tc.get(key);
+  if(!c){const [m,g]=mk(8,12);g.font=FONT;const w=Math.ceil(g.measureText(s).width)+2;m.width=w;m.height=12;
+    g.font=FONT;g.textBaseline='top';g.fillStyle=col;g.fillText(s,0,1);
+    const id=g.getImageData(0,0,w,12),d=id.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]>110?255:0;g.putImageData(id,0,0);
+    c=m;tc.set(key,c)}
+  const w=c.width*k;let xx=al==='c'?x-w/2:al==='r'?x-w:x;
+  ctx.drawImage(c,Math.round(xx),Math.round(y),w,c.height*k);
+}
+if(document.fonts&&document.fonts.load)document.fonts.load('8px "Press Start 2P"').then(()=>tc.clear()).catch(()=>{});
+
+/* ---------- lyd ---------- */
+let ac=null,muted=false,nb=null;
+function au(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+function beep(f0,f1,dur,type='square',vol=.06){if(!ac||muted)return;try{const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+dur);g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+dur+.02)}catch(e){}}
+function noise(dur,vol=.12,fc=1800){if(!ac||muted)return;try{if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.5|0,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t0=ac.currentTime;s.buffer=nb;f.type='lowpass';f.frequency.value=fc;g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);s.connect(f).connect(g).connect(ac.destination);s.start(t0);s.stop(t0+dur)}catch(e){}}
+const arp=(ns,dt=90)=>ns.forEach((n,i)=>setTimeout(()=>beep(n,n,.1),i*dt));
+const SND={
+  kast:()=>beep(900,260,.12),
+  treff:()=>{noise(.15,.14,2500);beep(760,180,.28)},
+  blokk:()=>{noise(.08,.1,4000);beep(1200,1900,.08)},
+  au:()=>{noise(.3,.25,900);beep(160,55,.35)},
+  lag:()=>beep(420,520,.04,'triangle',.08),
+  tom:()=>beep(130,110,.07),
+  fjende:()=>beep(320,520,.06,'triangle',.04),
+  plopp:()=>noise(.06,.06,1200),
+  niva:()=>arp([523,659,784,1047]),
+  slutt:()=>arp([392,330,262,196],160)
+};
+
+/* ---------- spilltilstand ---------- */
+let state='title',score=0,hi=0,lives=5,ammo=8,level=1,hits=0,T=0,spawnT=.6,making=false,makeT=0,shake=0,overT=0,newHi=false;
+let banner=null,msg=null,px=160,py=100,hasPtr=false;
+let eb=[],pb=[],parts=[],splats=[];
+try{hi=+localStorage.getItem('snoballkrig-hi')||0}catch(e){}
+const need=()=>6+level*2;
+
+function start(){
+  score=0;lives=5;ammo=8;level=1;hits=0;spawnT=1;making=false;makeT=0;shake=0;newHi=false;
+  eb=[];pb=[];parts=[];splats=[];SP.forEach(s=>s.kid=null);
+  state='play';banner={t:'NIVÅ 1',l:1.6};SND.niva();
+}
+function puff(x,y,n=10,sz=1){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-45,45),vy:rnd(-70,-10),l:rnd(.35,.6),s:R()<.4?sz+1:sz,c:R()<.3?'#b9cbec':'#fff'})}
+function addSplat(x,y){const b=[];for(let i=0;i<7;i++)b.push([rnd(-14,14),rnd(-10,10),rnd(5,11)]);for(let i=0;i<3;i++)b.push([rnd(-10,10),rnd(10,22),rnd(2,4)]);splats.push({x,y,b,l:2.6})}
+
+function spawn(demo){
+  const free=SP.filter(s=>!s.kid),act=SP.length-free.length;
+  if(!free.length||act>=Math.min(2+level,6))return;
+  const sp=free[R()*free.length|0];
+  sp.kid={v:R()*VAR.length|0,st:'rise',tm:0,rise:0,thrown:false,will:!demo&&R()<Math.min(.88,.5+level*.06)};
+}
+function updKids(dt,demo){
+  for(const sp of SP){const k=sp.kid;if(!k)continue;
+    if(k.st==='rise'){k.rise+=dt/.22;if(k.rise>=1){k.rise=1;k.st='up';k.tm=rnd(.5,1.1)*Math.max(.5,1-level*.06)*(demo?2:1)}}
+    else if(k.st==='up'){k.tm-=dt;if(k.tm<=0){if(k.will){k.st='throw';k.tm=.34}else k.st='duck'}}
+    else if(k.st==='throw'){k.tm-=dt;if(k.tm<.12&&!k.thrown){k.thrown=true;launch(sp)}if(k.tm<=0){k.st='after';k.tm=.35}}
+    else if(k.st==='after'){k.tm-=dt;if(k.tm<=0)k.st='duck'}
+    else if(k.st==='duck'){k.rise-=dt/.2;if(k.rise<=0)sp.kid=null}
+    else if(k.st==='hit'){k.tm-=dt;if(k.tm<0){k.rise-=dt/.3;if(k.rise<=0)sp.kid=null}}
+  }
+  spawnT-=dt;if(spawnT<=0){spawnT=Math.max(.45,1.5-level*.12)*rnd(.7,1.3);spawn(demo)}
+}
+const kidTop=(sp,k)=>Math.round(lerp(sp.ty+4,sp.ty-11*sp.s,ease(Math.max(0,Math.min(1,k.rise)))));
+function launch(sp){
+  const s=sp.s,top=kidTop(sp,sp.kid);
+  eb.push({x0:sp.x+4.5*s,y0:top+s,x1:rnd(70,250),y1:rnd(80,160),t:0,d:Math.max(.62,1.25-level*.06),s});
+  SND.fjende();
+}
+const ebPos=b=>({x:lerp(b.x0,b.x1,b.t),y:lerp(b.y0,b.y1,b.t)-Math.sin(Math.PI*b.t)*(16+6*b.s),r:lerp(.8*b.s,18,b.t*b.t)});
+
+function throwAt(x,y){
+  if(making)return;
+  if(ammo<=0){SND.tom();msg={t:'TOMT! HOLD PÅ SNØHAUGEN',l:1.4};return}
+  ammo--;
+  for(let i=eb.length-1;i>=0;i--){const p=ebPos(eb[i]);if(Math.hypot(p.x-x,p.y-y)<=p.r+6){eb.splice(i,1);puff(p.x,p.y,14,Math.max(1,p.r/6|0));score+=50;SND.blokk();return}}
+  pb.push({x1:x,y1:y,t:0,d:.22});SND.kast();
+}
+function resolve(x,y){
+  for(let row=2;row>=0;row--)for(const sp of SP){if(sp.row!==row)continue;const k=sp.kid;
+    if(!k||k.st==='hit'||k.rise<.3)continue;
+    const s=sp.s,top=kidTop(sp,k);
+    if(x>=sp.x-5*s&&x<=sp.x+5*s&&y>=top&&y<=sp.ty+1){
+      k.st='hit';k.tm=.7;score+=[300,200,100][row];hits++;puff(x,y,12,s);SND.treff();
+      if(hits>=need()){hits=0;level++;let t='NIVÅ '+level;if(lives<5){lives++;t+='  +1 LIV'}banner={t,l:1.8};SND.niva()}
+      return}
+  }
+  puff(x,y,8,1);SND.plopp();
+}
+function inPile(p){return p.x<48&&p.y>164}
+
+function update(dt){
+  T+=dt;
+  if(state==='title')updKids(dt,true);
+  if(state==='play'){
+    updKids(dt,false);
+    if(making){makeT+=dt;if(makeT>=.33){makeT=0;if(ammo<8){ammo++;SND.lag()}}}else makeT=0;
+    for(let i=pb.length-1;i>=0;i--){const b=pb[i];b.t+=dt/b.d;if(b.t>=1){pb.splice(i,1);resolve(b.x1,b.y1)}}
+    for(let i=eb.length-1;i>=0;i--){const b=eb[i];b.t+=dt/b.d;if(b.t>=1){eb.splice(i,1);lives--;addSplat(b.x1,b.y1);shake=.3;SND.au();
+      if(lives<=0){state='over';overT=0;making=false;newHi=score>hi;if(newHi){hi=score;try{localStorage.setItem('snoballkrig-hi',hi)}catch(e){}}SND.slutt();break}}}
+  }
+  if(state==='over')overT+=dt;
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.l-=dt;p.vy+=140*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.l<=0)parts.splice(i,1)}
+  for(let i=splats.length-1;i>=0;i--){splats[i].l-=dt;if(splats[i].l<=0)splats.splice(i,1)}
+  shake=Math.max(0,shake-dt);
+  if(banner&&(banner.l-=dt)<=0)banner=null;
+  if(msg&&(msg.l-=dt)<=0)msg=null;
+}
+
+/* ---------- tegning ---------- */
+function drawKid(sp){
+  const k=sp.kid;if(!k)return;const s=sp.s,top=kidTop(sp,k);
+  const fr=k.st==='hit'?2:(k.st==='throw'&&!k.thrown)?1:0;
+  ctx.save();ctx.beginPath();ctx.rect(0,0,W,sp.ty+sp.bh);ctx.clip();
+  ctx.drawImage(SPR[k.v][fr],sp.x-6*s,top,12*s,16*s);
+  if(k.st==='hit')ball(sp.x+s*.5,top+6*s,1.4*s);
+  ctx.restore();
+  if(k.st==='hit'&&k.tm>0){ctx.fillStyle='#ffe23a';for(let i=0;i<3;i++){const a=T*8+i*2.1;ctx.fillRect(Math.round(sp.x+Math.cos(a)*5*s),Math.round(top-2*s+Math.sin(a)*1.5*s),s,s)}}
+}
+function drawPile(){
+  const pr=making?1:0;
+  [[10,190],[20,190],[30,190],[40,191],[15,183],[25,183],[35,184],[20,176],[30,177]].forEach(([x,y])=>ball(x,y+pr,4));
+  if(making){ctx.fillStyle='#000';ctx.fillRect(6,164,36,5);ctx.fillStyle='#ffe23a';ctx.fillRect(7,165,Math.round(34*makeT/.33),3)}
+  else if(state==='play'&&ammo<3&&Math.floor(T*3)%2===0)txt('LAG',24,160,'#ffe23a');
+}
+function heart(x,y,on){HEART.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='r'){ctx.fillStyle='#000';ctx.fillRect(x+i+1,y+j+1,1,1)}}));
+  HEART.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='r'){ctx.fillStyle=on?'#e8303a':'#56607e';ctx.fillRect(x+i,y+j,1,1)}}))}
+function cross(x,y,ok){x=Math.round(x);y=Math.round(y);
+  ctx.fillStyle='#000';ctx.fillRect(x-6,y-1,5,3);ctx.fillRect(x+2,y-1,5,3);ctx.fillRect(x-1,y-6,3,5);ctx.fillRect(x-1,y+2,3,5);
+  ctx.fillStyle=ok?'#fff':'#8a97b4';ctx.fillRect(x-5,y,4,1);ctx.fillRect(x+2,y,4,1);ctx.fillRect(x,y-5,1,4);ctx.fillRect(x,y+2,1,4);
+  ctx.fillStyle='#ff4d3d';ctx.fillRect(x,y,1,1)}
+function panel(y0,h){ctx.fillStyle='rgba(10,18,50,.82)';ctx.fillRect(0,y0,W,h);ctx.fillStyle='#3e6cca';ctx.fillRect(0,y0,W,1);ctx.fillRect(0,y0+h-1,W,1)}
+
+function draw(){
+  ctx.save();
+  if(shake>0)ctx.translate(Math.round(rnd(-2,2)),Math.round(rnd(-2,2)));
+  ctx.drawImage(BG,0,0);
+  for(let row=0;row<3;row++)for(const sp of SP)if(sp.row===row){drawKid(sp);ctx.drawImage(sp.bank,sp.x-sp.half,sp.ty-1)}
+  for(const b of pb){const x=lerp(160,b.x1,b.t),y=lerp(206,b.y1,b.t)-Math.sin(Math.PI*b.t)*22;ball(x,y,lerp(5,1.2,b.t))}
+  [...eb].sort((a,b)=>a.t-b.t).forEach(b=>{const p=ebPos(b);ball(p.x,p.y,p.r)});
+  for(const p of parts){ctx.fillStyle=p.c;ctx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
+  ctx.drawImage(FG,0,0);
+  drawPile();
+  for(let i=0;i<8;i++){const x=312-i*9;if(i<ammo&&state==='play')ball(x,191,3);else{disc(ctx,x,191,3,'#b8c6e2');disc(ctx,x,191,2,'#e8effc')}}
+  ctx.restore();
+  for(const s of splats){ctx.globalAlpha=Math.min(1,s.l);s.b.forEach(([dx,dy,r])=>disc(ctx,s.x+dx,s.y+dy,r+1,'#9fb3da'));s.b.forEach(([dx,dy,r])=>disc(ctx,s.x+dx,s.y+dy,r,'#f4f8ff'));ctx.globalAlpha=1}
+
+  if(state==='play'||state==='pause'){
+    for(let i=0;i<5;i++)heart(4+i*9,4,i<lives);
+    txt(String(score).padStart(6,'0'),316,3,'#fff','r');
+    txt('NIVÅ '+level,160,3,'#ffe23a');
+    if(banner)txt(banner.t,160,60,'#ffe23a','c',2);
+    if(msg)txt(msg.t,160,150,'#ff6a5a');
+    if(hasPtr&&state==='play'&&!making)cross(px,py,ammo>0);
+  }
+  if(state==='title'){
+    panel(28,116);
+    txt('SNØBALLKRIG',160,40,'#fff','c',3);
+    txt('SIKT OG KLIKK FOR Å KASTE',160,78,'#cfe0ff');
+    txt('HOLD PÅ SNØHAUGEN FOR NYE',160,90,'#cfe0ff');
+    txt('SKYT NED SNØBALLER MOT DEG!',160,102,'#cfe0ff');
+    if(Math.floor(T*2)%2===0)txt('TRYKK FOR Å STARTE',160,120,'#ffe23a');
+    txt('REKORD '+String(hi).padStart(6,'0'),160,133,'#9fb3da');
+  }
+  if(state==='over'){
+    panel(40,100);
+    txt('NEDSNØDD!',160,52,'#ff6a5a','c',3);
+    txt('POENG '+String(score).padStart(6,'0'),160,86,'#fff');
+    txt(newHi?'NY REKORD!':'REKORD '+String(hi).padStart(6,'0'),160,100,newHi?'#ffe23a':'#9fb3da');
+    if(overT>.8&&Math.floor(T*2)%2===0)txt('TRYKK FOR NY RUNDE',160,120,'#ffe23a');
+  }
+  if(state==='pause'){panel(80,36);txt('PAUSE',160,88,'#fff','c',2);txt('TRYKK FOR Å FORTSETTE',160,104,'#cfe0ff')}
+}
+
+/* ---------- styring ---------- */
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+cv.addEventListener('pointerdown',e=>{
+  e.preventDefault();au();const p=pt(e);px=p.x;py=p.y;hasPtr=true;
+  if(state==='title')return start();
+  if(state==='over'){if(overT>.8)start();return}
+  if(state==='pause'){state='play';return}
+  if(inPile(p)){making=true;return}
+  throwAt(p.x,p.y);
+});
+cv.addEventListener('pointermove',e=>{const p=pt(e);px=p.x;py=p.y;hasPtr=true});
+const stopMake=()=>{making=false};
+window.addEventListener('pointerup',stopMake);window.addEventListener('pointercancel',stopMake);
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('keydown',e=>{
+  if(e.code==='Space'||e.code==='KeyR'){if(state==='play'){making=true;e.preventDefault()}}
+  if(e.code==='KeyP'||e.code==='Escape'){if(state==='play')state='pause';else if(state==='pause')state='play'}
+  if(e.code==='Enter'&&(state==='title'||(state==='over'&&overT>.8))){au();start()}
+});
+window.addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='KeyR')making=false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')state='pause'});
+const mb=document.getElementById('mute');
+mb.addEventListener('click',()=>{muted=!muted;mb.textContent='Lyd: '+(muted?'av':'på');if(!muted)au()});
+document.getElementById('pause').addEventListener('click',()=>{if(state==='play')state='pause';else if(state==='pause')state='play'});
+document.getElementById('full').addEventListener('click',()=>{const f=document.getElementById('frame');try{if(document.fullscreenElement)document.exitFullscreen();else f.requestFullscreen().catch(()=>{})}catch(e){}});
+
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(state!=='pause')update(dt);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
