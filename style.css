@@ -126,8 +126,8 @@ body.landing {
   text-transform: uppercase;
 }
 
-/* Mottoet midt på diagonalen */
-.landing .center-motto {
+/* Navnet og mottoet midt på diagonalen */
+.landing .center {
   position: fixed;
   left: 50%;
   top: 50%;
@@ -136,7 +136,20 @@ body.landing {
   pointer-events: none;
   mix-blend-mode: difference;
   color: #fff;
+  text-align: center;
   white-space: nowrap;
+}
+
+.center-wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(2.75rem, 9vw, 7rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.center-motto {
+  margin-top: 0.9rem;
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
   font-size: clamp(0.95rem, 1.6vw, 1.2rem);
