@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cospaia Business</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff' stroke='%230a0a0a' stroke-width='2'/%3E%3Cpolygon points='0,0 32,0 0,32' fill='%230a0a0a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page page-business">
+
+  <div class="flag" aria-hidden="true"></div>
+
+  <nav class="topnav">
+    <a href="index.html">&larr; Forside</a>
+    <a href="entertainment.html">Entertainment &rarr;</a>
+  </nav>
+
+  <main>
+
+    <header class="page-title">
+      <span class="co">Cospaia</span>
+      <h1 class="name">Business</h1>
+    </header>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Verktøy</h2>
+      </div>
+      <ul class="menu" id="meny-verktoy"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Høyest direkteavkastning — Oslo Børs</h2>
+        <span class="panel-meta" id="oppdatert-tekst">Laster...</span>
+      </div>
+
+      <div id="ranking-container">
+        <div class="state-message" id="loading-message">Henter aksjedata…</div>
+      </div>
+
+      <p class="disclaimer">
+        Direkteavkastning = siste kjente årlige utbytte delt på dagens aksjekurs.
+        Tallene oppdateres automatisk hver børsdag rundt kl 17, og hentes fra en
+        gratis, uoffisiell datakilde (Yahoo Finance). Ingen garanti for
+        nøyaktighet — egen vurdering anbefales før beslutninger tas.
+      </p>
+    </section>
+
+    <footer>&copy; 2026 Cospaia</footer>
+
+  </main>
+
+  <script src="meny.js"></script>
+  <script>
+    /* ======================================================================
+       VERKTØY: lenker som vises øverst på Business-siden.
+       Samme format som spill og reiser på Entertainment-siden.
+       ====================================================================== */
+    const VERKTOY = [
+      { tittel: "4D og IFC-leser", beskrivelse: "4d.cospaia.no", url: "https://4d.cospaia.no" }
+    ];
+
+    byggMeny(document.getElementById("meny-verktoy"), VERKTOY, "Ingen verktøy lagt til ennå.");
+
+    // VIKTIG: denne URL-en må oppdateres til din egen rå GitHub-lenke
+    // når du har lastet opp dette repoet til GitHub. Gå til filen
+    // data/aksjer.json i GitHub-repoet ditt, klikk "Raw", og kopier
+    // URL-en derfra (den ser ut som under, men med ditt brukernavn).
+    const DATA_URL = "https://raw.githubusercontent.com/DITT-GITHUB-BRUKERNAVN/cospaia-data/main/data/aksjer.json";
+
+    function formaterTall(verdi, desimaler = 2) {
+      if (verdi === null || verdi === undefined) return "–";
+      return verdi.toLocaleString("nb-NO", {
+        minimumFractionDigits: desimaler,
+        maximumFractionDigits: desimaler,
+      });
+    }
+
+    function formaterDato(isoStreng) {
+      if (!isoStreng) return "";
+      const dato = new Date(isoStreng);
+      return dato.toLocaleString("nb-NO", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    function byggTabell(aksjer) {
+      const rows = aksjer.map((aksje, i) => `
+        <tr>
+          <td class="rank-index">${i + 1}</td>
+          <td>
+            <span class="stock-ticker">${aksje.ticker}</span>
+            <span class="stock-name">${aksje.navn}</span>
+          </td>
+          <td class="num price-value">${formaterTall(aksje.pris)}</td>
+          <td class="num price-value">${formaterTall(aksje.utbytte_per_aksje)}</td>
+          <td class="num yield-value">${formaterTall(aksje.direkteavkastning_pct)} %</td>
+        </tr>
+      `).join("");
+
+      return `
+        <table class="ranking">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Selskap</th>
+              <th class="num">Kurs (NOK)</th>
+              <th class="num">Utbytte/aksje</th>
+              <th class="num">Direkteavk.</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    async function lastAksjedata() {
+      const container = document.getElementById("ranking-container");
+      const oppdatertTekst = document.getElementById("oppdatert-tekst");
+
+      try {
+        const respons = await fetch(DATA_URL, { cache: "no-store" });
+        if (!respons.ok) throw new Error(`HTTP ${respons.status}`);
+
+        const data = await respons.json();
+        const toppListe = (data.topp_utbytte || [])
+          .slice()
+          .sort((a, b) => (b.direkteavkastning_pct ?? -1) - (a.direkteavkastning_pct ?? -1));
+
+        if (toppListe.length === 0) {
+          container.innerHTML = `<div class="state-message">Ingen utbyttedata tilgjengelig akkurat nå.</div>`;
+        } else {
+          container.innerHTML = byggTabell(toppListe);
+        }
+
+        oppdatertTekst.textContent = `Oppdatert ${formaterDato(data.oppdatert)}`;
+
+      } catch (feil) {
+        container.innerHTML = `<div class="state-message">Kunne ikke hente aksjedata akkurat nå.<br>(${feil.message})</div>`;
+        oppdatertTekst.textContent = "";
+      }
+    }
+
+    lastAksjedata();
+  </script>
+
+</body>
+</html>

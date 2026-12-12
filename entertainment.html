@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cospaia Entertainment</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff' stroke='%230a0a0a' stroke-width='2'/%3E%3Cpolygon points='0,0 32,0 0,32' fill='%230a0a0a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page page-entertainment">
+
+  <div class="flag" aria-hidden="true"></div>
+
+  <nav class="topnav">
+    <a href="index.html">&larr; Forside</a>
+    <a href="business.html">Business &rarr;</a>
+  </nav>
+
+  <main>
+
+    <header class="page-title">
+      <span class="co">Cospaia</span>
+      <h1 class="name">Entertainment</h1>
+    </header>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Spill</h2>
+      </div>
+      <ul class="menu" id="meny-spill"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Reiser</h2>
+      </div>
+      <ul class="menu" id="meny-reiser"></ul>
+    </section>
+
+    <noscript>
+      <p class="state-message">Siden trenger JavaScript for å vise menyen.</p>
+    </noscript>
+
+    <footer>&copy; 2026 Cospaia</footer>
+
+  </main>
+
+  <script src="meny.js"></script>
+  <script>
+    /* ======================================================================
+       REDIGER HER for å legge til, endre eller fjerne spill og reiser.
+
+       Hver oppføring har:
+         tittel:       navnet som vises
+         beskrivelse:  en kort linje under tittelen (kan stå tom: "")
+         url:          lenken. Enten en full adresse, f.eks.
+                       "https://BRUKERNAVN.github.io/Hopla/",
+                       eller en fil på samme nettsted, f.eks.
+                       "spill/snoballkrig.html".
+                       Står den tom ("") vises oppføringen grået ut med
+                       «Lenke kommer».
+
+       Husk komma mellom oppføringene, og anførselstegn rundt teksten.
+       ====================================================================== */
+    const INNHOLD = {
+      spill: [
+        // Hopla ligger i eget GitHub-repo. Fyll inn adressen når du har den,
+        // vanligvis https://DITT-GITHUB-BRUKERNAVN.github.io/Hopla/
+        { tittel: "Hopla", beskrivelse: "", url: "" },
+        // Snøballkrig ligger i mappen «spill» ved siden av denne filen.
+        { tittel: "Snøballkrig", beskrivelse: "", url: "spill/snoballkrig.html" }
+      ],
+      reiser: [
+        // Eksempel:
+        // { tittel: "Roma 2026", beskrivelse: "Reiseplan og tips", url: "reiser/roma.html" }
+      ]
+    };
+
+    byggMeny(document.getElementById("meny-spill"), INNHOLD.spill, "Ingen spill lagt til ennå.");
+    byggMeny(document.getElementById("meny-reiser"), INNHOLD.reiser, "Ingen reiser lagt til ennå.");
+  </script>
+
+</body>
+</html>

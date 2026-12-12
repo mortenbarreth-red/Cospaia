@@ -1,0 +1,446 @@
+/* ==========================================================================
+   Cospaia – felles stil for forside, Business og Entertainment
+
+   Bakgrunnen er alltid den samme: flagget, svart oppe til venstre og hvitt
+   nede til høyre, delt diagonalt 50/50 og festet til skjermen.
+   All tekst skrives i hvitt og får `mix-blend-mode: difference`, så den
+   automatisk blir hvit over svart og svart over hvitt.
+   ========================================================================== */
+
+:root {
+  --line-width: 2px;
+  --edge-x: clamp(1.5rem, 6vw, 5rem);
+  --edge-y: clamp(1.75rem, 10vh, 5.5rem);
+  --soft: rgba(255, 255, 255, 0.62);
+  --hairline: rgba(255, 255, 255, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  background: #fff;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #0a0a0a;
+}
+
+/* ---------- Flagget ---------- */
+
+.flag {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #fff;
+  overflow: hidden;
+}
+
+.flag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a0a0a;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.flag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(120, 120, 120, 0.35);
+  clip-path: polygon(
+    0 0, 100% 0, 0 100%, 0 calc(100% - var(--line-width)),
+    calc(100% - var(--line-width)) 0, 0 0
+  );
+}
+
+/* ==========================================================================
+   FORSIDE
+   ========================================================================== */
+
+body.landing {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Tekstlaget ligger over flagget og blender mot det */
+.landing .labels {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.label {
+  position: absolute;
+  transition: opacity 0.2s ease;
+}
+
+.label-business {
+  left: var(--edge-x);
+  top: var(--edge-y);
+}
+
+.label-entertainment {
+  right: var(--edge-x);
+  bottom: var(--edge-y);
+  text-align: right;
+}
+
+.label .co,
+.page-title .co {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.label .name,
+.page-title .name {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(2.1rem, 5.2vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.label .desc {
+  display: block;
+  margin-top: 0.85rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Mottoet midt på diagonalen */
+.landing .center-motto {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #fff;
+  white-space: nowrap;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  letter-spacing: 0.06em;
+}
+
+/* Klikkflater: to usynlige trekanter som dekker hver sin halvdel */
+.hit {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  outline: none;
+}
+
+.hit-business {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.hit-entertainment {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* Hover/tastaturfokus: understrek valgt navn og dempe den andre halvdelen */
+body:has(.hit-business:hover, .hit-business:focus-visible) .label-business .name,
+body:has(.hit-entertainment:hover, .hit-entertainment:focus-visible) .label-entertainment .name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+body:has(.hit-business:hover, .hit-business:focus-visible) .label-entertainment,
+body:has(.hit-entertainment:hover, .hit-entertainment:focus-visible) .label-business {
+  opacity: 0.35;
+}
+
+/* ==========================================================================
+   UNDERSIDER (Business / Entertainment)
+   Innholdet ligger i ett lag over det faste flagget og blender mot det.
+   Business ligger mot venstre (svart side), Entertainment mot høyre (hvit side).
+   ========================================================================== */
+
+.page main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: var(--edge-y) var(--edge-x) 4rem;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.page-business main {
+  max-width: 960px;
+  margin-right: auto;
+}
+
+.page-entertainment main {
+  max-width: 680px;
+  margin-left: auto;
+  padding-top: clamp(14rem, 46vh, 30rem);
+  text-align: right;
+}
+
+.topnav {
+  position: absolute;
+  z-index: 2;
+  top: 1.25rem;
+  left: var(--edge-x);
+  right: var(--edge-x);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  mix-blend-mode: difference;
+  color: #fff;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.topnav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topnav a:hover,
+.topnav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.page-title {
+  margin-bottom: 3.25rem;
+}
+
+.panel {
+  margin-bottom: 3rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 0.9rem;
+}
+
+.page-entertainment .panel-header {
+  justify-content: flex-end;
+}
+
+.panel-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+}
+
+.panel-meta {
+  font-size: 0.75rem;
+  color: var(--soft);
+  letter-spacing: 0.02em;
+}
+
+.state-message {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.disclaimer {
+  margin-top: 1rem;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+}
+
+/* ---------- Business: toppliste ---------- */
+
+table.ranking {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+table.ranking thead th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+  padding: 0.6rem 0.6rem 0.6rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+table.ranking thead th.num,
+table.ranking td.num {
+  text-align: right;
+}
+
+table.ranking tbody td {
+  padding: 0.75rem 0.6rem 0.75rem 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: baseline;
+}
+
+table.ranking tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rank-index {
+  color: var(--soft);
+  font-size: 0.8rem;
+  width: 1.6em;
+}
+
+.stock-ticker {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.stock-name {
+  color: var(--soft);
+  font-size: 0.82rem;
+  display: block;
+  margin-top: 0.1rem;
+}
+
+/* Direkteavkastning er hovedtallet, så den får vekt og størrelse i stedet for farge */
+.yield-value {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.price-value {
+  font-feature-settings: "tnum";
+}
+
+/* ---------- Meny (verktøy, spill, reiser) ---------- */
+
+.menu {
+  list-style: none;
+}
+
+.menu-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--hairline);
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu li:last-child .menu-item {
+  border-bottom: none;
+}
+
+.menu-title {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.menu-desc {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--soft);
+}
+
+.menu-arrow {
+  transition: transform 0.15s ease;
+}
+
+a.menu-item:hover .menu-title,
+a.menu-item:focus-visible .menu-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+a.menu-item:hover .menu-arrow,
+a.menu-item:focus-visible .menu-arrow {
+  transform: translateX(4px);
+}
+
+.menu-item.is-pending {
+  cursor: default;
+}
+
+.menu-item.is-pending .menu-title {
+  color: var(--soft);
+}
+
+.menu-pending-note {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.menu-empty {
+  padding: 1.1rem 0;
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+/* Entertainment speiler menyen: tekst mot høyre kant, pil til venstre */
+.page-entertainment .menu-item {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-entertainment .panel-header {
+    align-items: flex-end;
+  }
+
+  table.ranking {
+    font-size: 0.85rem;
+  }
+
+  .stock-name {
+    display: none;
+  }
+}

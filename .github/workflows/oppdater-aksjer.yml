@@ -1,0 +1,41 @@
+name: Oppdater aksjedata
+
+# Kjører automatisk hver børsdag, kort tid etter at Oslo Børs stenger (16:30 norsk tid).
+# To cron-tider brukes for å treffe ca. kl 17 norsk tid både i vintertid (CET, UTC+1)
+# og sommertid (CEST, UTC+2), siden GitHub Actions cron alltid bruker UTC.
+# Det kjører dermed teknisk sett to ganger per dag, men det andre kjøret er
+# praktisk talt gratis og skriptet er trygt å kjøre flere ganger (overskriver bare filen).
+on:
+  schedule:
+    - cron: "5 15 * * 1-5"   # 15:05 UTC = 17:05 norsk sommertid (CEST)
+    - cron: "5 16 * * 1-5"   # 16:05 UTC = 17:05 norsk vintertid (CET)
+  workflow_dispatch: {}       # lar deg også trigge kjøringen manuelt fra GitHub-fanen "Actions"
+
+permissions:
+  contents: write
+
+jobs:
+  hent-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sjekk ut repoet
+        uses: actions/checkout@v4
+
+      - name: Sett opp Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer avhengigheter
+        run: pip install yfinance
+
+      - name: Hent aksjedata
+        run: python scripts/hent_aksjedata.py
+
+      - name: Lagre endringer i repoet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/aksjer.json
+          git diff --quiet --cached || git commit -m "Oppdater aksjedata $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
