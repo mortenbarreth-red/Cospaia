@@ -1,5 +1,5 @@
 {
-  "oppdatert": "2026-12-23T21:14:03.158391+00:00",
+  "oppdatert": "2026-12-24T20:32:53.010252+00:00",
   "antall_aksjer_totalt": 65,
   "antall_feilet": 1,
   "feilede_tickere": [
@@ -443,8 +443,8 @@
       "navn_yahoo": "Equinor ASA",
       "pris": 384.1,
       "valuta": "NOK",
-      "utbytte_per_aksje": 15.53,
-      "direkteavkastning_pct": 4.04,
+      "utbytte_per_aksje": 15.49,
+      "direkteavkastning_pct": 4.03,
       "siste_ex_dato": "2027-02-15",
       "navn": "Equinor ASA"
     },
