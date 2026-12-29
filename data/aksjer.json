@@ -1,206 +1,686 @@
 {
-  "oppdatert": "2026-12-29T21:48:21.626156+00:00",
-  "antall_aksjer_totalt": 64,
-  "antall_feilet": 2,
+  "oppdatert": "2026-12-29T22:08:09.674981+00:00",
+  "antall_aksjer_totalt": 65,
+  "antall_feilet": 1,
   "feilede_tickere": [
-    "TIETO",
-    "CADLR"
+    "TIETO"
   ],
-  "topp_utbytte": [],
-  "alle_aksjer": [
+  "topp_utbytte": [
     {
-      "ticker": "EQNR",
-      "navn_yahoo": null,
-      "pris": 396.4,
+      "ticker": "OET",
+      "navn_yahoo": "Okeanis Eco Tankers Corp.",
+      "pris": 935.0,
       "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Equinor ASA"
-    },
-    {
-      "ticker": "DNB",
-      "navn_yahoo": null,
-      "pris": 321.3,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "DNB Bank ASA"
-    },
-    {
-      "ticker": "KOG",
-      "navn_yahoo": null,
-      "pris": 410.6,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Kongsberg Gruppen ASA"
-    },
-    {
-      "ticker": "TEL",
-      "navn_yahoo": null,
-      "pris": 138.8,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Telenor ASA"
-    },
-    {
-      "ticker": "NHY",
-      "navn_yahoo": null,
-      "pris": 66.52,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Norsk Hydro ASA"
-    },
-    {
-      "ticker": "AKRBP",
-      "navn_yahoo": null,
-      "pris": 322.5,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Aker BP ASA"
-    },
-    {
-      "ticker": "GJF",
-      "navn_yahoo": null,
-      "pris": 296.2,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Gjensidige Forsikring ASA"
-    },
-    {
-      "ticker": "YAR",
-      "navn_yahoo": null,
-      "pris": 406.5,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Yara International ASA"
-    },
-    {
-      "ticker": "VAR",
-      "navn_yahoo": null,
-      "pris": 45.98,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Vår Energi ASA"
-    },
-    {
-      "ticker": "MOWI",
-      "navn_yahoo": null,
-      "pris": 225.6,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Mowi ASA"
-    },
-    {
-      "ticker": "SUBC",
-      "navn_yahoo": null,
-      "pris": 412.6,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Subsea 7 S.A."
-    },
-    {
-      "ticker": "ORK",
-      "navn_yahoo": null,
-      "pris": 110.6,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Orkla ASA"
-    },
-    {
-      "ticker": "AKER",
-      "navn_yahoo": null,
-      "pris": 1044.0,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Aker ASA"
+      "utbytte_per_aksje": 275.6,
+      "direkteavkastning_pct": 29.48,
+      "siste_ex_dato": "2026-11-20",
+      "navn": "Okeanis Eco Tankers Corp."
     },
     {
       "ticker": "FRO",
-      "navn_yahoo": null,
+      "navn_yahoo": "Frontline plc",
       "pris": 533.8,
       "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
+      "utbytte_per_aksje": 95.41,
+      "direkteavkastning_pct": 17.87,
+      "siste_ex_dato": "2026-12-08",
       "navn": "Frontline plc"
     },
     {
-      "ticker": "STB",
-      "navn_yahoo": null,
-      "pris": 209.4,
+      "ticker": "BWLPG",
+      "navn_yahoo": "BW LPG Limited",
+      "pris": 238.6,
       "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Storebrand ASA"
+      "utbytte_per_aksje": 33.57,
+      "direkteavkastning_pct": 14.07,
+      "siste_ex_dato": "2026-12-03",
+      "navn": "BW LPG Limited"
     },
     {
-      "ticker": "SALM",
-      "navn_yahoo": null,
-      "pris": 558.5,
+      "ticker": "BNOR",
+      "navn_yahoo": "BlueNord ASA",
+      "pris": 524.0,
       "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "SalMar ASA"
+      "utbytte_per_aksje": 66.82,
+      "direkteavkastning_pct": 12.75,
+      "siste_ex_dato": "2026-07-17",
+      "navn": "BlueNord ASA"
+    },
+    {
+      "ticker": "VAR",
+      "navn_yahoo": "Vår Energi ASA",
+      "pris": 45.98,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 5.47,
+      "direkteavkastning_pct": 11.9,
+      "siste_ex_dato": "2026-11-17",
+      "navn": "Vår Energi ASA"
+    },
+    {
+      "ticker": "HAFNI",
+      "navn_yahoo": "Hafnia Limited",
+      "pris": 90.05,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 10.7,
+      "direkteavkastning_pct": 11.88,
+      "siste_ex_dato": "2026-09-07",
+      "navn": "Hafnia Limited"
+    },
+    {
+      "ticker": "SOMA",
+      "navn_yahoo": "Solstad Maritime ASA",
+      "pris": 31.9,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 3.18,
+      "direkteavkastning_pct": 9.97,
+      "siste_ex_dato": "2026-11-06",
+      "navn": "Solstad Maritime ASA"
+    },
+    {
+      "ticker": "CMBTO",
+      "navn_yahoo": "Cmb.Tech NV",
+      "pris": 213.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 20.44,
+      "direkteavkastning_pct": 9.57,
+      "siste_ex_dato": "2026-12-08",
+      "navn": "Cmb.Tech NV"
+    },
+    {
+      "ticker": "AKSO",
+      "navn_yahoo": "Aker Solutions ASA",
+      "pris": 38.66,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 3.6,
+      "direkteavkastning_pct": 9.31,
+      "siste_ex_dato": "2026-04-17",
+      "navn": "Aker Solutions ASA"
+    },
+    {
+      "ticker": "DOFG",
+      "navn_yahoo": "DOF Group ASA",
+      "pris": 155.4,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 14.2,
+      "direkteavkastning_pct": 9.14,
+      "siste_ex_dato": "2026-11-20",
+      "navn": "DOF Group ASA"
+    }
+  ],
+  "alle_aksjer": [
+    {
+      "ticker": "OET",
+      "navn_yahoo": "Okeanis Eco Tankers Corp.",
+      "pris": 935.0,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 275.6,
+      "direkteavkastning_pct": 29.48,
+      "siste_ex_dato": "2026-11-20",
+      "navn": "Okeanis Eco Tankers Corp."
+    },
+    {
+      "ticker": "FRO",
+      "navn_yahoo": "Frontline plc",
+      "pris": 533.8,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 95.41,
+      "direkteavkastning_pct": 17.87,
+      "siste_ex_dato": "2026-12-08",
+      "navn": "Frontline plc"
+    },
+    {
+      "ticker": "BWLPG",
+      "navn_yahoo": "BW LPG Limited",
+      "pris": 238.6,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 33.57,
+      "direkteavkastning_pct": 14.07,
+      "siste_ex_dato": "2026-12-03",
+      "navn": "BW LPG Limited"
+    },
+    {
+      "ticker": "BNOR",
+      "navn_yahoo": "BlueNord ASA",
+      "pris": 524.0,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 66.82,
+      "direkteavkastning_pct": 12.75,
+      "siste_ex_dato": "2026-07-17",
+      "navn": "BlueNord ASA"
+    },
+    {
+      "ticker": "VAR",
+      "navn_yahoo": "Vår Energi ASA",
+      "pris": 45.98,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 5.47,
+      "direkteavkastning_pct": 11.9,
+      "siste_ex_dato": "2026-11-17",
+      "navn": "Vår Energi ASA"
+    },
+    {
+      "ticker": "HAFNI",
+      "navn_yahoo": "Hafnia Limited",
+      "pris": 90.05,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 10.7,
+      "direkteavkastning_pct": 11.88,
+      "siste_ex_dato": "2026-09-07",
+      "navn": "Hafnia Limited"
+    },
+    {
+      "ticker": "SOMA",
+      "navn_yahoo": "Solstad Maritime ASA",
+      "pris": 31.9,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 3.18,
+      "direkteavkastning_pct": 9.97,
+      "siste_ex_dato": "2026-11-06",
+      "navn": "Solstad Maritime ASA"
+    },
+    {
+      "ticker": "CMBTO",
+      "navn_yahoo": "Cmb.Tech NV",
+      "pris": 213.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 20.44,
+      "direkteavkastning_pct": 9.57,
+      "siste_ex_dato": "2026-12-08",
+      "navn": "Cmb.Tech NV"
+    },
+    {
+      "ticker": "AKSO",
+      "navn_yahoo": "Aker Solutions ASA",
+      "pris": 38.66,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 3.6,
+      "direkteavkastning_pct": 9.31,
+      "siste_ex_dato": "2026-04-17",
+      "navn": "Aker Solutions ASA"
+    },
+    {
+      "ticker": "DOFG",
+      "navn_yahoo": "DOF Group ASA",
+      "pris": 155.4,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 14.2,
+      "direkteavkastning_pct": 9.14,
+      "siste_ex_dato": "2026-11-20",
+      "navn": "DOF Group ASA"
+    },
+    {
+      "ticker": "ODL",
+      "navn_yahoo": "Odfjell Drilling Ltd.",
+      "pris": 112.8,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 10.3,
+      "direkteavkastning_pct": 9.13,
+      "siste_ex_dato": "2026-11-12",
+      "navn": "Odfjell Drilling Ltd."
+    },
+    {
+      "ticker": "HAUTO",
+      "navn_yahoo": "Höegh Autoliners ASA",
+      "pris": 176.7,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 15.34,
+      "direkteavkastning_pct": 8.68,
+      "siste_ex_dato": "2026-11-23",
+      "navn": "Höegh Autoliners ASA"
+    },
+    {
+      "ticker": "AKRBP",
+      "navn_yahoo": "Aker BP ASA",
+      "pris": 322.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 24.59,
+      "direkteavkastning_pct": 7.62,
+      "siste_ex_dato": "2026-11-03",
+      "navn": "Aker BP ASA"
+    },
+    {
+      "ticker": "AUSS",
+      "navn_yahoo": "Austevoll Seafood ASA",
+      "pris": 90.3,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 6.5,
+      "direkteavkastning_pct": 7.2,
+      "siste_ex_dato": "2026-05-29",
+      "navn": "Austevoll Seafood ASA"
+    },
+    {
+      "ticker": "TEL",
+      "navn_yahoo": "Telenor ASA",
+      "pris": 138.8,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 9.7,
+      "direkteavkastning_pct": 6.99,
+      "siste_ex_dato": "2026-10-15",
+      "navn": "Telenor ASA"
+    },
+    {
+      "ticker": "DNO",
+      "navn_yahoo": "DNO ASA",
+      "pris": 21.98,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 1.5,
+      "direkteavkastning_pct": 6.82,
+      "siste_ex_dato": "2026-11-06",
+      "navn": "DNO ASA"
+    },
+    {
+      "ticker": "MPCC",
+      "navn_yahoo": "MPC Container Ships ASA",
+      "pris": 23.4,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 1.57,
+      "direkteavkastning_pct": 6.71,
+      "siste_ex_dato": "2026-12-10",
+      "navn": "MPC Container Ships ASA"
+    },
+    {
+      "ticker": "SPOL",
+      "navn_yahoo": "SpareBank 1 Østlandet",
+      "pris": 206.2,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 12.7,
+      "direkteavkastning_pct": 6.16,
+      "siste_ex_dato": "2026-03-27",
+      "navn": "SpareBank 1 Østlandet"
+    },
+    {
+      "ticker": "MING",
+      "navn_yahoo": "SpareBank 1 SMN",
+      "pris": 223.45,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 13.5,
+      "direkteavkastning_pct": 6.04,
+      "siste_ex_dato": "2026-03-27",
+      "navn": "SpareBank 1 SMN"
+    },
+    {
+      "ticker": "SBNOR",
+      "navn_yahoo": "Sparebanken Norge",
+      "pris": 207.4,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 12.0,
+      "direkteavkastning_pct": 5.79,
+      "siste_ex_dato": "2026-03-27",
+      "navn": "Sparebanken Norge"
+    },
+    {
+      "ticker": "LSG",
+      "navn_yahoo": "Lerøy Seafood Group ASA",
+      "pris": 43.68,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 2.5,
+      "direkteavkastning_pct": 5.72,
+      "siste_ex_dato": "2026-05-28",
+      "navn": "Lerøy Seafood Group ASA"
+    },
+    {
+      "ticker": "DNB",
+      "navn_yahoo": "DNB Bank ASA",
+      "pris": 321.3,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 18.0,
+      "direkteavkastning_pct": 5.6,
+      "siste_ex_dato": "2026-04-22",
+      "navn": "DNB Bank ASA"
+    },
+    {
+      "ticker": "AKER",
+      "navn_yahoo": "Aker ASA",
+      "pris": 1044.0,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 58.0,
+      "direkteavkastning_pct": 5.56,
+      "siste_ex_dato": "2026-11-06",
+      "navn": "Aker ASA"
+    },
+    {
+      "ticker": "SNI",
+      "navn_yahoo": "Stolt-Nielsen Limited",
+      "pris": 354.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 19.65,
+      "direkteavkastning_pct": 5.54,
+      "siste_ex_dato": "2026-11-24",
+      "navn": "Stolt-Nielsen Limited"
+    },
+    {
+      "ticker": "NAS",
+      "navn_yahoo": "Norwegian Air Shuttle ASA",
+      "pris": 14.58,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 0.8,
+      "direkteavkastning_pct": 5.49,
+      "siste_ex_dato": "2026-05-07",
+      "navn": "Norwegian Air Shuttle ASA"
+    },
+    {
+      "ticker": "YAR",
+      "navn_yahoo": "Yara International ASA",
+      "pris": 406.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 22.0,
+      "direkteavkastning_pct": 5.41,
+      "siste_ex_dato": "2026-05-13",
+      "navn": "Yara International ASA"
     },
     {
       "ticker": "SB1NO",
-      "navn_yahoo": null,
+      "navn_yahoo": "SpareBank 1 Sør-Norge ASA",
       "pris": 226.5,
       "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
+      "utbytte_per_aksje": 12.0,
+      "direkteavkastning_pct": 5.3,
+      "siste_ex_dato": "2026-04-24",
       "navn": "SpareBank 1 Sør-Norge ASA"
     },
     {
       "ticker": "WAWI",
-      "navn_yahoo": null,
+      "navn_yahoo": "Wallenius Wilhelmsen ASA",
       "pris": 180.0,
       "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
+      "utbytte_per_aksje": 8.72,
+      "direkteavkastning_pct": 4.84,
+      "siste_ex_dato": "2026-08-26",
       "navn": "Wallenius Wilhelmsen ASA"
     },
     {
+      "ticker": "NORCO",
+      "navn_yahoo": "Norconsult ASA",
+      "pris": 39.1,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 1.8,
+      "direkteavkastning_pct": 4.6,
+      "siste_ex_dato": "2026-05-05",
+      "navn": "Norconsult ASA"
+    },
+    {
+      "ticker": "NHY",
+      "navn_yahoo": "Norsk Hydro ASA",
+      "pris": 66.52,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 3.0,
+      "direkteavkastning_pct": 4.51,
+      "siste_ex_dato": "2026-05-08",
+      "navn": "Norsk Hydro ASA"
+    },
+    {
+      "ticker": "NONG",
+      "navn_yahoo": "SpareBank 1 Nord-Norge",
+      "pris": 189.3,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 8.5,
+      "direkteavkastning_pct": 4.49,
+      "siste_ex_dato": "2026-03-27",
+      "navn": "SpareBank 1 Nord-Norge"
+    },
+    {
+      "ticker": "VEI",
+      "navn_yahoo": "Veidekke ASA",
+      "pris": 251.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 11.25,
+      "direkteavkastning_pct": 4.47,
+      "siste_ex_dato": "2026-05-07",
+      "navn": "Veidekke ASA"
+    },
+    {
+      "ticker": "EPR",
+      "navn_yahoo": "Europris ASA",
+      "pris": 84.8,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 3.75,
+      "direkteavkastning_pct": 4.42,
+      "siste_ex_dato": "2026-04-30",
+      "navn": "Europris ASA"
+    },
+    {
+      "ticker": "EQNR",
+      "navn_yahoo": "Equinor ASA",
+      "pris": 396.4,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 15.54,
+      "direkteavkastning_pct": 3.92,
+      "siste_ex_dato": "2027-02-15",
+      "navn": "Equinor ASA"
+    },
+    {
+      "ticker": "ATEA",
+      "navn_yahoo": "Atea ASA",
+      "pris": 193.6,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 7.5,
+      "direkteavkastning_pct": 3.87,
+      "siste_ex_dato": "2026-11-18",
+      "navn": "Atea ASA"
+    },
+    {
+      "ticker": "PROT",
+      "navn_yahoo": "Protector Forsikring ASA",
+      "pris": 525.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 20.0,
+      "direkteavkastning_pct": 3.81,
+      "siste_ex_dato": "2026-10-27",
+      "navn": "Protector Forsikring ASA"
+    },
+    {
+      "ticker": "TGS",
+      "navn_yahoo": "TGS ASA",
+      "pris": 155.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 5.85,
+      "direkteavkastning_pct": 3.76,
+      "siste_ex_dato": "2026-10-29",
+      "navn": "TGS ASA"
+    },
+    {
+      "ticker": "MOWI",
+      "navn_yahoo": "Mowi ASA",
+      "pris": 225.6,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 8.4,
+      "direkteavkastning_pct": 3.72,
+      "siste_ex_dato": "2026-11-13",
+      "navn": "Mowi ASA"
+    },
+    {
+      "ticker": "ORK",
+      "navn_yahoo": "Orkla ASA",
+      "pris": 110.6,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 4.0,
+      "direkteavkastning_pct": 3.62,
+      "siste_ex_dato": "2026-04-24",
+      "navn": "Orkla ASA"
+    },
+    {
+      "ticker": "ELO",
+      "navn_yahoo": "Elopak ASA",
+      "pris": 39.15,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 1.38,
+      "direkteavkastning_pct": 3.52,
+      "siste_ex_dato": "2026-10-15",
+      "navn": "Elopak ASA"
+    },
+    {
+      "ticker": "GJF",
+      "navn_yahoo": "Gjensidige Forsikring ASA",
+      "pris": 296.2,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 10.0,
+      "direkteavkastning_pct": 3.38,
+      "siste_ex_dato": "2026-03-27",
+      "navn": "Gjensidige Forsikring ASA"
+    },
+    {
+      "ticker": "SUBC",
+      "navn_yahoo": "Subsea 7 S.A.",
+      "pris": 412.6,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 13.0,
+      "direkteavkastning_pct": 3.15,
+      "siste_ex_dato": "2026-05-20",
+      "navn": "Subsea 7 S.A."
+    },
+    {
+      "ticker": "BRG",
+      "navn_yahoo": "Borregaard ASA",
+      "pris": 163.6,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 4.75,
+      "direkteavkastning_pct": 2.9,
+      "siste_ex_dato": "2026-04-17",
+      "navn": "Borregaard ASA"
+    },
+    {
+      "ticker": "WWIB",
+      "navn_yahoo": "Wilh. Wilhelmsen Holding ASA",
+      "pris": 988.0,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 28.5,
+      "direkteavkastning_pct": 2.88,
+      "siste_ex_dato": "2026-11-11",
+      "navn": "Wilh. Wilhelmsen Holding ASA"
+    },
+    {
+      "ticker": "AFG",
+      "navn_yahoo": "AF Gruppen ASA",
+      "pris": 231.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 6.5,
+      "direkteavkastning_pct": 2.81,
+      "siste_ex_dato": "2026-11-17",
+      "navn": "AF Gruppen ASA"
+    },
+    {
+      "ticker": "NORBT",
+      "navn_yahoo": "Norbit ASA",
+      "pris": 190.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 5.0,
+      "direkteavkastning_pct": 2.62,
+      "siste_ex_dato": "2026-11-17",
+      "navn": "Norbit ASA"
+    },
+    {
+      "ticker": "STB",
+      "navn_yahoo": "Storebrand ASA",
+      "pris": 209.4,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 5.4,
+      "direkteavkastning_pct": 2.58,
+      "siste_ex_dato": "2026-04-10",
+      "navn": "Storebrand ASA"
+    },
+    {
+      "ticker": "TOM",
+      "navn_yahoo": "Tomra Systems ASA",
+      "pris": 86.7,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 2.15,
+      "direkteavkastning_pct": 2.48,
+      "siste_ex_dato": "2026-04-24",
+      "navn": "Tomra Systems ASA"
+    },
+    {
+      "ticker": "BONHR",
+      "navn_yahoo": "Bonheur ASA",
+      "pris": 303.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 7.3,
+      "direkteavkastning_pct": 2.41,
+      "siste_ex_dato": "2026-05-28",
+      "navn": "Bonheur ASA"
+    },
+    {
+      "ticker": "ENTRA",
+      "navn_yahoo": "Entra ASA",
+      "pris": 107.6,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 2.2,
+      "direkteavkastning_pct": 2.04,
+      "siste_ex_dato": "2026-04-22",
+      "navn": "Entra ASA"
+    },
+    {
+      "ticker": "SALM",
+      "navn_yahoo": "SalMar ASA",
+      "pris": 558.5,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 10.0,
+      "direkteavkastning_pct": 1.79,
+      "siste_ex_dato": "2026-06-23",
+      "navn": "SalMar ASA"
+    },
+    {
+      "ticker": "SWON",
+      "navn_yahoo": "SoftwareOne Holding AG",
+      "pris": 99.6,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 1.77,
+      "direkteavkastning_pct": 1.78,
+      "siste_ex_dato": "2026-05-27",
+      "navn": "SoftwareOne Holding AG"
+    },
+    {
+      "ticker": "AFK",
+      "navn_yahoo": "Arendals Fossekompani ASA",
+      "pris": 192.0,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 3.0,
+      "direkteavkastning_pct": 1.56,
+      "siste_ex_dato": "2026-05-13",
+      "navn": "Arendals Fossekompani ASA"
+    },
+    {
+      "ticker": "BAKKA",
+      "navn_yahoo": "P/F Bakkafrost",
+      "pris": 410.4,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 5.06,
+      "direkteavkastning_pct": 1.23,
+      "siste_ex_dato": "2026-05-04",
+      "navn": "P/F Bakkafrost"
+    },
+    {
       "ticker": "VEND",
-      "navn_yahoo": null,
+      "navn_yahoo": "Vend Marketplaces ASA",
       "pris": 232.6,
       "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
+      "utbytte_per_aksje": 2.5,
+      "direkteavkastning_pct": 1.07,
+      "siste_ex_dato": "2026-05-04",
       "navn": "Vend Marketplaces ASA"
     },
     {
+      "ticker": "KIT",
+      "navn_yahoo": "Kitron ASA",
+      "pris": 98.25,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 0.7,
+      "direkteavkastning_pct": 0.71,
+      "siste_ex_dato": "2026-04-27",
+      "navn": "Kitron ASA"
+    },
+    {
+      "ticker": "KOG",
+      "navn_yahoo": "Kongsberg Gruppen ASA",
+      "pris": 410.6,
+      "valuta": "NOK",
+      "utbytte_per_aksje": 2.2,
+      "direkteavkastning_pct": 0.54,
+      "siste_ex_dato": "2026-04-14",
+      "navn": "Kongsberg Gruppen ASA"
+    },
+    {
       "ticker": "KMAR",
-      "navn_yahoo": null,
+      "navn_yahoo": "Kongsberg Maritime ASA",
       "pris": 65.04,
       "valuta": "NOK",
       "utbytte_per_aksje": null,
@@ -209,18 +689,8 @@
       "navn": "Kongsberg Maritime ASA"
     },
     {
-      "ticker": "CMBTO",
-      "navn_yahoo": null,
-      "pris": 213.5,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Cmb.Tech NV"
-    },
-    {
       "ticker": "AUTO",
-      "navn_yahoo": null,
+      "navn_yahoo": "AutoStore Holdings Ltd.",
       "pris": 17.98,
       "valuta": "NOK",
       "utbytte_per_aksje": null,
@@ -229,328 +699,38 @@
       "navn": "AutoStore Holdings Ltd."
     },
     {
-      "ticker": "PROT",
-      "navn_yahoo": null,
-      "pris": 525.5,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Protector Forsikring ASA"
-    },
-    {
       "ticker": "NOD",
-      "navn_yahoo": null,
+      "navn_yahoo": "Nordic Semiconductor ASA",
       "pris": 196.4,
       "valuta": "NOK",
       "utbytte_per_aksje": null,
       "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
+      "siste_ex_dato": "2011-06-17",
       "navn": "Nordic Semiconductor ASA"
     },
     {
-      "ticker": "HAFNI",
-      "navn_yahoo": null,
-      "pris": 90.05,
+      "ticker": "CADLR",
+      "navn_yahoo": "Cadeler PLC",
+      "pris": 58.05,
       "valuta": "NOK",
       "utbytte_per_aksje": null,
       "direkteavkastning_pct": null,
       "siste_ex_dato": null,
-      "navn": "Hafnia Limited"
-    },
-    {
-      "ticker": "SBNOR",
-      "navn_yahoo": null,
-      "pris": 207.4,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Sparebanken Norge"
-    },
-    {
-      "ticker": "DOFG",
-      "navn_yahoo": null,
-      "pris": 155.4,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "DOF Group ASA"
-    },
-    {
-      "ticker": "HAUTO",
-      "navn_yahoo": null,
-      "pris": 176.7,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Höegh Autoliners ASA"
-    },
-    {
-      "ticker": "WWIB",
-      "navn_yahoo": null,
-      "pris": 988.0,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Wilh. Wilhelmsen Holding ASA"
-    },
-    {
-      "ticker": "TOM",
-      "navn_yahoo": null,
-      "pris": 86.7,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Tomra Systems ASA"
-    },
-    {
-      "ticker": "BWLPG",
-      "navn_yahoo": null,
-      "pris": 238.6,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "BW LPG Limited"
-    },
-    {
-      "ticker": "TGS",
-      "navn_yahoo": null,
-      "pris": 155.5,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "TGS ASA"
-    },
-    {
-      "ticker": "MING",
-      "navn_yahoo": null,
-      "pris": 223.45,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "SpareBank 1 SMN"
-    },
-    {
-      "ticker": "SPOL",
-      "navn_yahoo": null,
-      "pris": 206.2,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "SpareBank 1 Østlandet"
-    },
-    {
-      "ticker": "BAKKA",
-      "navn_yahoo": null,
-      "pris": 410.4,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "P/F Bakkafrost"
-    },
-    {
-      "ticker": "VEI",
-      "navn_yahoo": null,
-      "pris": 251.5,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Veidekke ASA"
-    },
-    {
-      "ticker": "LSG",
-      "navn_yahoo": null,
-      "pris": 43.68,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Lerøy Seafood Group ASA"
-    },
-    {
-      "ticker": "KIT",
-      "navn_yahoo": null,
-      "pris": 98.25,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Kitron ASA"
-    },
-    {
-      "ticker": "AKSO",
-      "navn_yahoo": null,
-      "pris": 38.66,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Aker Solutions ASA"
-    },
-    {
-      "ticker": "AFG",
-      "navn_yahoo": null,
-      "pris": 231.5,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "AF Gruppen ASA"
-    },
-    {
-      "ticker": "SWON",
-      "navn_yahoo": null,
-      "pris": 99.6,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "SoftwareOne Holding AG"
-    },
-    {
-      "ticker": "ODL",
-      "navn_yahoo": null,
-      "pris": 112.8,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Odfjell Drilling Ltd."
-    },
-    {
-      "ticker": "OET",
-      "navn_yahoo": null,
-      "pris": 935.0,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Okeanis Eco Tankers Corp."
-    },
-    {
-      "ticker": "ENTRA",
-      "navn_yahoo": null,
-      "pris": 107.6,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Entra ASA"
-    },
-    {
-      "ticker": "ATEA",
-      "navn_yahoo": null,
-      "pris": 193.6,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Atea ASA"
-    },
-    {
-      "ticker": "AUSS",
-      "navn_yahoo": null,
-      "pris": 90.3,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Austevoll Seafood ASA"
-    },
-    {
-      "ticker": "DNO",
-      "navn_yahoo": null,
-      "pris": 21.98,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "DNO ASA"
-    },
-    {
-      "ticker": "NAS",
-      "navn_yahoo": null,
-      "pris": 14.58,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Norwegian Air Shuttle ASA"
-    },
-    {
-      "ticker": "SNI",
-      "navn_yahoo": null,
-      "pris": 354.5,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Stolt-Nielsen Limited"
+      "navn": "Cadeler A/S"
     },
     {
       "ticker": "SCATC",
-      "navn_yahoo": null,
+      "navn_yahoo": "Scatec ASA",
       "pris": 93.55,
       "valuta": "NOK",
       "utbytte_per_aksje": null,
       "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
+      "siste_ex_dato": "2023-04-19",
       "navn": "Scatec ASA"
     },
     {
-      "ticker": "NONG",
-      "navn_yahoo": null,
-      "pris": 189.3,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "SpareBank 1 Nord-Norge"
-    },
-    {
-      "ticker": "EPR",
-      "navn_yahoo": null,
-      "pris": 84.8,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Europris ASA"
-    },
-    {
-      "ticker": "BRG",
-      "navn_yahoo": null,
-      "pris": 163.6,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Borregaard ASA"
-    },
-    {
-      "ticker": "BNOR",
-      "navn_yahoo": null,
-      "pris": 524.0,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "BlueNord ASA"
-    },
-    {
       "ticker": "BWE",
-      "navn_yahoo": null,
+      "navn_yahoo": "BW Energy Limited",
       "pris": 53.6,
       "valuta": "NOK",
       "utbytte_per_aksje": null,
@@ -560,93 +740,23 @@
     },
     {
       "ticker": "BORR",
-      "navn_yahoo": null,
+      "navn_yahoo": "Borr Drilling Limited",
       "pris": 48.33,
       "valuta": "NOK",
       "utbytte_per_aksje": null,
       "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
+      "siste_ex_dato": "2024-11-28",
       "navn": "Borr Drilling Limited"
     },
     {
-      "ticker": "SOMA",
-      "navn_yahoo": null,
-      "pris": 31.9,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Solstad Maritime ASA"
-    },
-    {
       "ticker": "ELK",
-      "navn_yahoo": null,
+      "navn_yahoo": "Elkem ASA",
       "pris": 34.9,
       "valuta": "NOK",
       "utbytte_per_aksje": null,
       "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
+      "siste_ex_dato": "2025-05-02",
       "navn": "Elkem ASA"
-    },
-    {
-      "ticker": "MPCC",
-      "navn_yahoo": null,
-      "pris": 23.4,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "MPC Container Ships ASA"
-    },
-    {
-      "ticker": "NORBT",
-      "navn_yahoo": null,
-      "pris": 190.5,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Norbit ASA"
-    },
-    {
-      "ticker": "NORCO",
-      "navn_yahoo": null,
-      "pris": 39.1,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Norconsult ASA"
-    },
-    {
-      "ticker": "BONHR",
-      "navn_yahoo": null,
-      "pris": 303.5,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Bonheur ASA"
-    },
-    {
-      "ticker": "AFK",
-      "navn_yahoo": null,
-      "pris": 192.0,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Arendals Fossekompani ASA"
-    },
-    {
-      "ticker": "ELO",
-      "navn_yahoo": null,
-      "pris": 39.15,
-      "valuta": "NOK",
-      "utbytte_per_aksje": null,
-      "direkteavkastning_pct": null,
-      "siste_ex_dato": null,
-      "navn": "Elopak ASA"
     }
   ]
 }
